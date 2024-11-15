@@ -2,6 +2,8 @@
 
 This guide explains the main public functions available in the `Stripecord` package, including creating subscriptions, changing tiers and add-ons, and retrieving or canceling subscriptions.
 
+---
+
 ## Table of Contents
 
 - [Subscription Management](#subscription-management)
@@ -37,7 +39,7 @@ This guide explains the main public functions available in the `Stripecord` pack
   - `data` (object): Includes the customer information, tier ID, guild or user ID, add-ons, and optional trial end date and metadata.
 - **Returns**: A `Stripe.Checkout.Session` object.
 - **Example**:
-  ```javascript
+ ```javascript
   const session = await stripeManager.subscriptions.createCheckoutSession({
     customer: { userId: '12345', email: 'user@example.com' },
     tierId: 'tier_basic',
@@ -46,7 +48,7 @@ This guide explains the main public functions available in the `Stripecord` pack
     addons: [{ addonId: 'addon_1', quantity: 1 }],
     trialEndsAt: new Date('2024-01-01'),
   });
-  ```
+ ```
 
 ---
 
@@ -63,9 +65,9 @@ This guide explains the main public functions available in the `Stripecord` pack
   - `options` (object, optional): Additional charge options, such as due days for billing.
 - **Returns**: A boolean indicating success.
 - **Example**:
-  ```javascript
+ ```javascript
   const success = await stripeManager.subscriptions.changeSubscriptionTier('sub_ABC123', 'tier_premium', { dueDays: 7 });
-  ```
+ ```
 
 ### Modifying Add-Ons
 
@@ -78,12 +80,12 @@ This guide explains the main public functions available in the `Stripecord` pack
   - `options` (object, optional): Additional charge options.
 - **Returns**: A boolean indicating success.
 - **Example**:
-  ```javascript
+ ```javascript
   const success = await stripeManager.subscriptions.changeSubscriptionAddons('sub_ABC123', [
     { addonId: 'addon_extra_storage', quantity: 1 },
     { addonId: 'addon_support', quantity: 2 },
   ], { dueDays: 5 }); // Due date to pay the invocie is 5 days from now, if failed to pay, the subscription will be canceled.
-  ```
+ ```
 
 ---
 
@@ -98,9 +100,9 @@ This guide explains the main public functions available in the `Stripecord` pack
   - `options` (object): Identifies the customer by `userId`, `email`, or `customerId`.
 - **Returns**: An object with user and guild subscription data.
 - **Example**:
-  ```javascript
+ ```javascript
   const subscriptions = await stripeManager.subscriptions.getSubscriptionsFor({ userId: '12345' });
-  ```
+ ```
 
 ### `getUserSubscription`
 
@@ -109,9 +111,9 @@ This guide explains the main public functions available in the `Stripecord` pack
   - `options` (object): Identifies the customer by `userId`, `email`, or `customerId`.
 - **Returns**: The user’s `Stripe.Subscription` object or `null` if no subscription exists.
 - **Example**:
-  ```javascript
+ ```javascript
   const userSubscription = await stripeManager.subscriptions.getUserSubscription({ userId: '12345' });
-  ```
+ ```
 
 ### `getGuildSubscription`
 
@@ -120,9 +122,9 @@ This guide explains the main public functions available in the `Stripecord` pack
   - `guildId` (string): The ID of the guild to retrieve the subscription for.
 - **Returns**: The guild’s `Stripe.Subscription` object or `null` if no subscription exists.
 - **Example**:
-  ```javascript
+ ```javascript
   const guildSubscription = await stripeManager.subscriptions.getGuildSubscription({ guildId: 'guild_67890' });
-  ```
+ ```
 
 ---
 
@@ -138,9 +140,9 @@ This guide explains the main public functions available in the `Stripecord` pack
   - `immediately` (boolean, optional): Whether to cancel immediately. Defaults to `false` (end of the billing period).
 - **Returns**: A boolean indicating success.
 - **Example**:
-  ```javascript
+ ```javascript
   const wasCancelled = await stripeManager.subscriptions.cancelSubscription('sub_ABC123', true);
-  ```
+ ```
 
 ### Refunding Charges
 
@@ -152,9 +154,9 @@ This guide explains the main public functions available in the `Stripecord` pack
   - `isFraud` (boolean, optional): Whether the refund is for a fraudulent charge.
 - **Returns**: A boolean indicating success.
 - **Example**:
-  ```javascript
+ ```javascript
   const wasRefunded = await stripeManager.subscriptions.refundCharge('ch_ABC123', true);
-  ```
+ ```
 
 ### Getting All Subscriptions
 
@@ -165,6 +167,6 @@ This guide explains the main public functions available in the `Stripecord` pack
   - `options` (object): Optional filters for customer ID, limit, and pagination.
 - **Returns**: An array of `Stripe.Subscription` objects.
 - **Example**:
-  ```javascript
+ ```javascript
   const allSubscriptions = await stripeManager.subscriptions.getAllSubscriptions({ customerId: 'cus_12345', limit: 10 });
-  ```
+ ```

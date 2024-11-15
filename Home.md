@@ -4,6 +4,23 @@ Welcome to the Stripecord documentation! Stripecord is a powerful package design
 
 ---
 
+## Table of Contents
+- [Stripecord Documentation](#stripecord-documentation)
+  - [Table of Contents](#table-of-contents)
+  - [Introduction](#introduction)
+  - [Core Concepts](#core-concepts)
+    - [Premium Tiers](#premium-tiers)
+    - [Add-ons](#add-ons)
+  - [Installation](#installation)
+  - [Setup \& Configuration](#setup--configuration)
+  - [Manager Options](#manager-options)
+    - [Premium Tiers](#premium-tiers-1)
+    - [Add-ons](#add-ons-1)
+  - [Advanced Options](#advanced-options)
+  - [Webhook Event Handling](#webhook-event-handling)
+
+---
+
 ## Introduction
 
 **Stripecord** allows you to integrate Stripe's subscription system into your Discord bot, enabling the creation and management of premium tiers and add-ons. Whether you are managing user or guild subscriptions, Stripecord provides all the tools you need to integrate Stripe with minimal effort.

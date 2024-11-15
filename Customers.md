@@ -2,23 +2,25 @@
 
 This guide covers the public functions available in `Stripecord` for managing customer data. These functions allow you to create, update, retrieve, and handle customer records and payment information.
 
+---
+
 ## Table of Contents
 
 - [Customer Management](#customer-management)
-	- [Table of Contents](#table-of-contents)
-	- [Creating and Retrieving Customers](#creating-and-retrieving-customers)
-		- [`createCustomer`](#createcustomer)
-		- [`getCustomer`](#getcustomer)
-		- [`getOrCreateCustomer`](#getorcreatecustomer)
-	- [Updating Customer Information](#updating-customer-information)
-		- [`updateCustomer`](#updatecustomer)
-	- [Retrieving Customer Payment Information](#retrieving-customer-payment-information)
-		- [`getCustomerPaymentMethods`](#getcustomerpaymentmethods)
-	- [Managing Customer Invoices](#managing-customer-invoices)
-		- [`getCustomerInvoices`](#getcustomerinvoices)
-		- [`getAllInvoices`](#getallinvoices)
-	- [Managing Billing Portal Sessions](#managing-billing-portal-sessions)
-		- [`createChangePaymentMethodSession`](#createchangepaymentmethodsession)
+  - [Table of Contents](#table-of-contents)
+  - [Creating and Retrieving Customers](#creating-and-retrieving-customers)
+    - [`createCustomer`](#createcustomer)
+    - [`getCustomer`](#getcustomer)
+    - [`getOrCreateCustomer`](#getorcreatecustomer)
+  - [Updating Customer Information](#updating-customer-information)
+    - [`updateCustomer`](#updatecustomer)
+  - [Retrieving Customer Payment Information](#retrieving-customer-payment-information)
+    - [`getCustomerPaymentMethods`](#getcustomerpaymentmethods)
+  - [Managing Customer Invoices](#managing-customer-invoices)
+    - [`getCustomerInvoices`](#getcustomerinvoices)
+    - [`getAllInvoices`](#getallinvoices)
+  - [Managing Billing Portal Sessions](#managing-billing-portal-sessions)
+    - [`createChangePaymentMethodSession`](#createchangepaymentmethodsession)
 
 ---
 
@@ -31,12 +33,12 @@ This guide covers the public functions available in `Stripecord` for managing cu
   - `data` (object): Contains `userId` and `email` for the new customer.
 - **Returns**: A `Stripe.Customer` object representing the newly created customer.
 - **Example**:
-  ```javascript
+```javascript
   const newCustomer = await stripeManager.customers.createCustomer({
     userId: '12345',
     email: 'user@example.com'
   });
-  ```
+```
 
 ### `getCustomer`
 
@@ -45,9 +47,9 @@ This guide covers the public functions available in `Stripecord` for managing cu
   - `data` (object): Identifies the customer by `userId`, `email`, or `customerId`.
 - **Returns**: The `Stripe.Customer` object or `null` if the customer is not found.
 - **Example**:
-  ```javascript
+```javascript
   const customer = await stripeManager.customers.getCustomer({ userId: '12345' });
-  ```
+```
 
 ### `getOrCreateCustomer`
 
@@ -56,12 +58,12 @@ This guide covers the public functions available in `Stripecord` for managing cu
   - `data` (object): Includes `userId` and `email` for identifying or creating the customer.
 - **Returns**: A `Stripe.Customer` object, either existing or newly created.
 - **Example**:
-  ```javascript
+```javascript
   const customer = await stripeManager.customers.getOrCreateCustomer({
     userId: '12345',
     email: 'user@example.com'
   });
-  ```
+```
 
 ---
 
@@ -75,12 +77,12 @@ This guide covers the public functions available in `Stripecord` for managing cu
   - `toUpdate` (object): Contains `newEmail` and/or `newUserId` to update the customer’s information.
 - **Returns**: The updated `Stripe.Customer` object.
 - **Example**:
-  ```javascript
+```javascript
   const updatedCustomer = await stripeManager.customers.updateCustomer(
     { userId: '12345' },
     { newEmail: 'new-email@example.com', newUserId: '67890' }
   );
-  ```
+```
 
 ---
 
@@ -93,9 +95,9 @@ This guide covers the public functions available in `Stripecord` for managing cu
   - `data` (object): Identifies the customer by `userId`, `email`, or `customerId`.
 - **Returns**: An array of `Stripe.PaymentMethod` objects.
 - **Example**:
-  ```javascript
+ ```javascript
   const paymentMethods = await stripeManager.customers.getCustomerPaymentMethods({ userId: '12345' });
-  ```
+ ```
 
 ---
 
@@ -108,9 +110,9 @@ This guide covers the public functions available in `Stripecord` for managing cu
   - `data` (object): Identifies the customer by `userId`, `email`, or `customerId`.
 - **Returns**: An array of `Stripe.Invoice` objects for the customer.
 - **Example**:
-  ```javascript
+ ```javascript
   const invoices = await stripeManager.customers.getCustomerInvoices({ userId: '12345' });
-  ```
+ ```
 
 ### `getAllInvoices`
 
@@ -119,12 +121,12 @@ This guide covers the public functions available in `Stripecord` for managing cu
   - `options` (object): Optional filters including `customerId`, `limit`, and `startingAfter` for pagination.
 - **Returns**: An array of `Stripe.Invoice` objects.
 - **Example**:
-  ```javascript
+ ```javascript
   const allInvoices = await stripeManager.customers.getAllInvoices({
     customerId: 'cus_ABC123',
     limit: 5,
   });
-  ```
+ ```
 
 ---
 
@@ -137,6 +139,6 @@ This guide covers the public functions available in `Stripecord` for managing cu
   - `data` (object): Identifies the customer by `userId`, `email`, or `customerId`.
 - **Returns**: A `Stripe.BillingPortal.Session` object.
 - **Example**:
-  ```javascript
+ ```javascript
   const billingPortalSession = await stripeManager.customers.createChangePaymentMethodSession({ userId: '12345' });
-  ```
+ ```
