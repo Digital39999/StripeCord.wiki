@@ -68,4 +68,65 @@ const manager = new PremiumManager({
     // Additional add-ons...
   ],
 });
+
+await manager.stripeManager.syncAll(); // This is important to sync all the data from stripe.
+
+```
+
+## Manager Options
+
+The `PremiumManager` constructor accepts an options object with the following properties:
+
+- `stripeApiKey` (string): Your Stripe API key.
+- `stripeWebhookUrl` (string): The URL where you will set up your webhook event listener.
+
+### Premium Tiers
+
+The `premiumTiers` array contains objects representing the premium tiers you offer. Each object should have the following properties:
+
+- `name` (string): The name of the tier.
+- `type` (string): The type of tier, either `'guild'` or `'user'`.
+- `tierId` (string): A unique identifier for the tier.
+- `priceCents` (number): The price of the tier in cents.
+- `isActive` (boolean): Whether the tier is currently active.
+
+### Add-ons
+
+The `addons` array contains objects representing the add-ons you offer. Each object should have the following properties:
+
+- `name` (string): The name of the add-on.
+- `type` (string): The type of add-on, either `'guild'` or `'user'`.
+- `addonId` (string): A unique identifier for the add-on.
+- `priceCents` (number): The price of the add-on in cents.
+- `isActive` (boolean): Whether the add-on is currently active.
+
+---
+
+## Advanced Options
+
+You can also provide additional options to the `PremiumManager` constructor:
+
+- `options` (object): Additional options for the manager.
+  - `stripe` (object): Additional options for the Stripe integration.
+    - `invoiceAllOnDisputeLoss` (boolean): Whether to invoice all items on a dispute loss.
+    - `deleteUnknownTiers` (boolean): Whether to delete unknown tiers from Stripe.
+    - `includeTaxInPrice` (boolean): Whether the price includes tax.
+    - `defaultDueDays` (number): The default number of days before payment is due for upgrades or add-on changes.
+    - `redirectUrl` (string): The URL to redirect to after a successful payment.
+
+---
+
+## Webhook Event Handling
+
+```javascript
+const app = express();
+
+app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
+  const data = await manager.stripeManager.webhookHandler(req.body, req.headers['stripe-signature']);
+  return res.status(data.status).send(data);
+});
+
+app.listen(3000, () => {
+  console.log('Server started on port 3000');
+});
 ```
