@@ -16,11 +16,10 @@
 		- [`subscriptionTierChange`](#subscriptiontierchange)
 		- [`subscriptionAddonsUpdate`](#subscriptionaddonsupdate)
 		- [`subscriptionRenew`](#subscriptionrenew)
-	- [Guild Subscription Events](#guild-subscription-events)
-	- [User Subscription Events](#user-subscription-events)
 	- [Other Events](#other-events)
 		- [`unprocessedWebhook`](#unprocessedwebhook)
 		- [`invoiceNeedsPayment`](#invoiceneedspayment)
+		- [`invoicePaymentFailed`](#invoicepaymentfailed)
 		- [`earlyFraudWarning`](#earlyfraudwarning)
 		- [`disputeWarning`](#disputewarning)
 		- [`debug`](#debug)
@@ -47,7 +46,7 @@ Each global event starting with `subscription` corresponds to a specific action 
 ### `subscriptionCancel`
 
 - **Description**: Triggered when a subscription is marked as canceled but remains active until the end of the billing period.
-- **Best Usage**: Use this to notify users about their pending subscription cancellation. This is an excellent opportunity to offer retention strategies or remind them of benefits they’ll lose.
+- **Best Usage**: Use this to notify users about their pending subscription cancellation. This is an excellent opportunity to offer retention strategies or remind them of benefits they'll lose.
 
  ```javascript
   manager.on('subscriptionCancel', (data) => {
@@ -112,38 +111,6 @@ Each global event starting with `subscription` corresponds to a specific action 
 
 ---
 
-## Guild Subscription Events
-
-Guild subscription events function similarly to general subscription events, but they specifically target guild-level subscriptions. Each event corresponds to the following guild-based actions:
-
-- **`guildSubscriptionCreate`**: Fired when a new guild subscription is created.
-- **`guildSubscriptionCancel`**: Triggered when a guild subscription is marked as canceled but remains active until the end of the billing cycle.
-- **`guildSubscriptionDelete`**: Fired when a guild subscription is deleted and becomes inactive.
-- **`guildSubscriptionUpdate`**: Triggered when a guild subscription undergoes minor updates.
-- **`guildSubscriptionTierChange`**: Fired when a guild subscription changes tiers.
-- **`guildSubscriptionAddonsUpdate`**: Triggered when add-ons in a guild subscription are updated.
-- **`guildSubscriptionRenew`**: Fired upon successful renewal of a guild subscription.
-
-These events are useful for managing and tracking premium features specific to Discord guilds.
-
----
-
-## User Subscription Events
-
-Similarly, user subscription events focus on individual users. Each event corresponds to the following user-specific actions:
-
-- **`userSubscriptionCreate`**: Fired when a new user subscription is created.
-- **`userSubscriptionCancel`**: Triggered when a user subscription is marked as canceled but remains active until the end of the billing cycle.
-- **`userSubscriptionDelete`**: Fired when a user subscription is deleted and becomes inactive.
-- **`userSubscriptionUpdate`**: Triggered when a user subscription undergoes minor updates.
-- **`userSubscriptionTierChange`**: Fired when a user subscription changes tiers.
-- **`userSubscriptionAddonsUpdate`**: Triggered when add-ons in a user subscription are updated.
-- **`userSubscriptionRenew`**: Fired upon successful renewal of a user subscription.
-
-These events allow you to manage premium features on an individual user basis.
-
----
-
 ## Other Events
 
 ### `unprocessedWebhook`
@@ -159,12 +126,30 @@ These events allow you to manage premium features on an individual user basis.
 
 ### `invoiceNeedsPayment`
 
-- **Description**: Fired when a new invoice requires user payment.
-- **Best Usage**: Send reminders or notifications to users, directing them to complete payment.
+- **Description**: Fired when a new invoice requires user payment (typically for manual payment methods or initial setup).
+- **Best Usage**: Send payment reminders or notifications to users, directing them to complete payment via the hosted invoice URL.
+- **Data Includes**: 
+  - `hostedUrl`: URL for the payment page
+  - `dueDate`: When payment is due
 
  ```javascript
   manager.on('invoiceNeedsPayment', (data) => {
-    // Send payment reminder to user, and send them invoice details or url to pay which is in `data.hostedUrl`
+    // Send payment reminder with data.hostedUrl
+  });
+ ```
+
+### `invoicePaymentFailed`
+
+- **Description**: Triggered when a payment attempt fails or requires additional action (3D Secure, etc.).
+- **Best Usage**: Notify users about payment issues and guide them to resolve the problem. Also useful for developer monitoring of payment failures.
+- **Data Includes**:
+  - `status`: Either `PaymentFailed` or `RequiresAction`
+  - `hostedUrl`: URL to retry payment if available
+  - `nextAttempt`: When Stripe will retry (if automatic)
+
+ ```javascript
+  manager.on('invoicePaymentFailed', (data) => {
+    // Log failure for monitoring
   });
  ```
 
