@@ -16,6 +16,7 @@
   - [Other Events](Events.md#other-events)
     - [`unprocessedWebhook`](Events.md#unprocessedwebhook)
     - [`invoiceNeedsPayment`](Events.md#invoiceneedspayment)
+    - [`invoicePaymentFailed`](Events.md#invoicePaymentFailed)
     - [`earlyFraudWarning`](Events.md#earlyfraudwarning)
     - [`disputeWarning`](Events.md#disputewarning)
     - [`debug`](Events.md#debug)
